@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI','Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.container{
+  width:90%;
+  max-width:500px;
+  height:90vh;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(12px);
+  border-radius:22px;
+  padding:16px;
+  position:relative;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  padding:18px 16px 90px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:translateX(40px);
+  transition:all .6s ease;
+  pointer-events:none;
+  overflow-y:auto;
+}
+
+.page.active{
+  opacity:1;
+  transform:translateX(0);
+  pointer-events:auto;
+}
+
+.photo{
+  width:70%;
+  max-width:240px;
+  border-radius:18px;
+  margin-bottom:14px;
+  box-shadow:0 10px 22px rgba(0,0,0,.18);
+}
+
+p{
+  margin:6px 0;
+  font-size:1.05rem;
+  color:#3a1c2f;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.next-btn{
+  background:#ff5c8a;
+  color:white;
+}
+
+.bottom-btn{
+  position:absolute;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+}
+
+input{
+  width:100%;
+  max-width:320px;
+  padding:14px;
+  border-radius:16px;
+  border:2px solid #ff5c8a;
+  font-size:1rem;
+  text-align:center;
+  margin-top:18px;
+  outline:none;
+}
+
+.valentine-box{
+  position:relative;
+  width:100%;
+  height:180px;
+  margin-top:20px;
+}
+
+.yes-btn{
+  background:#ff4f8b;
+  color:white;
+  position:absolute;
+  left:18%;
+  bottom:10px;
+  z-index:2;
+}
+
+.no-btn{
+  background:#999;
+  color:white;
+  position:absolute;
+  right:18%;
+  bottom:10px;
+  cursor:default;
+  z-index:1;
+}
+
+.final-text{
+  font-size:1.6rem;
+  color:#4b1331;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="pic1.jpg" class="photo">
+  <p>bs ek vo chand hi acha lgta tha,</p>
+  <p>bs ek vo chand hi acha lgta tha</p>
+  <p>tujhe dkha toh usme bhi dhaag dikhne lga</p>
+  <p>acha laga na, i knew it 😌</p>
+  <button class="next-btn bottom-btn" onclick="goToPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 (HORIZONTAL TEXT FIXED) -->
+<div class="page" id="page2">
+  <img src="pic2.jpg" class="photo">
+
+  <p>Na jaane mere dil ko kya ho gaya</p>
+  <p>Abhi toh yahin tha, abhi kho gaya</p>
+
+  <input id="lineInput" placeholder="Type the next lines to move (Hint – song 🎵)">
+  <button class="next-btn bottom-btn" id="page2Next" style="display:none;">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <img src="pic3.jpg" class="photo">
+  <p>ha, ha i know thoda jyada hogya</p>
+  <p>but hun ki kru</p>
+  <p>inna jyada pyaar hogya hai aapse 💖</p>
+  <p>puch hi lu kya ??</p>
+  <button class="next-btn bottom-btn" onclick="goToPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 (VALENTINE FIXED) -->
+<div class="page" id="page4">
+  <img src="pic6.jpg" class="photo">
+  <p style="font-size:1.35rem;">Chota Minku 💖🥹, will you be my Valentine?</p>
+
+  <div class="valentine-box" id="box">
+    <button class="yes-btn" onclick="yesClicked()">Yes</button>
+    <button class="no-btn" id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <img src="pic5.jpg" class="photo">
+  <p class="final-text">You are qualified to become Emma’s mother 💖🎉</p>
+</div>
+
+</div>
+
+<audio id="song2" src="song2.mp3"></audio>
+<audio id="song1" src="song.mp3"></audio>
+
+<script>
+function stopAllMusic(){
+  document.querySelectorAll('audio').forEach(a=>{
+    a.pause();
+    a.currentTime=0;
+  });
+}
+
+function goToPage(n){
+  stopAllMusic();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+
+  if(n===2){
+    const s2=document.getElementById('song2');
+    s2.currentTime=21;
+    s2.play();
+  }
+
+  if(n===4){
+    document.getElementById('song1').play();
+  }
+}
+
+// Page 2 logic
+const input=document.getElementById('lineInput');
+const nextBtn2=document.getElementById('page2Next');
+
+input.addEventListener('input',()=>{
+  if(input.value.trim().length>0){
+    nextBtn2.style.display='block';
+  }
+});
+nextBtn2.onclick=()=>goToPage(3);
+
+// NO button runaway (safe, no resize, no overlap)
+const noBtn=document.getElementById('noBtn');
+const box=document.getElementById('box');
+
+box.addEventListener('mousemove',()=>{
+  const bx=box.getBoundingClientRect();
+  const nb=noBtn.getBoundingClientRect();
+
+  noBtn.style.left=Math.random()*(bx.width-nb.width)+'px';
+  noBtn.style.top=Math.random()*(bx.height-nb.height)+'px';
+});
+
+function yesClicked(){
+  goToPage(5);
+}
+</script>
+
+</body>
+</html>
+
+
